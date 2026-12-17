@@ -1,0 +1,9 @@
+node_modules
+.git
+.gitignore
+.env
+dist
+.vite
+*.log
+public/models
+public/wasm

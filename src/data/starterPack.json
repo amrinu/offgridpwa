@@ -1,0 +1,597 @@
+{
+  "packName": "Field Operations & Policy Handbook (Starter Pack)",
+  "packVersion": "2026.1.0",
+  "description": "Universal starter Knowledge Pack demonstrating active vs. superseded policies, verbatim clauses, frontline checklists, and multi-category offline topic packs. Replace with your own organization's documents via Admin Console or `npm run pack:build`.",
+  "categories": [
+    {
+      "id": "governance-core",
+      "label": "Governance & Core Policies",
+      "shortLabel": "Governance",
+      "description": "Delegation of authority, spending approvals, ethics, conflict of interest, and field travel reimbursements",
+      "keywords": ["policy", "approval", "authority", "spending", "budget", "ethics", "conflict", "travel", "per diem", "reimbursement", "procurement", "sign-off"],
+      "followUpPrompts": [
+        "What are the approval thresholds for field spending under POL-2026-01?",
+        "How do I report a suspected conflict of interest under POL-2026-02?",
+        "What receipts are required for field travel and per diem reimbursement under POL-2025-09?"
+      ]
+    },
+    {
+      "id": "service-delivery",
+      "label": "Service Delivery & Eligibility",
+      "shortLabel": "Service Delivery",
+      "description": "Client intake verification, eligibility screening, assistance disbursement, voucher controls, and SLA escalation",
+      "keywords": ["eligibility", "intake", "verification", "disbursement", "voucher", "grant", "benefit", "payment", "overpayment", "recovery", "sla", "escalation"],
+      "followUpPrompts": [
+        "What documents are accepted for client identity verification under SOP-2026-03?",
+        "How are duplicate disbursements or overpayments recovered under SOP-2026-04?",
+        "What are the response SLA timelines for urgent service escalations under SOP-2026-05?"
+      ]
+    },
+    {
+      "id": "safety-emergency",
+      "label": "Safety & Emergency Response",
+      "shortLabel": "Safety & Ops",
+      "description": "Severe weather & force majeure continuity, field incident reporting, medical evacuation, and offline check-in protocols",
+      "keywords": ["emergency", "weather", "storm", "flood", "force majeure", "safety", "incident", "evacuation", "medical", "satellite", "offline", "check-in", "disaster"],
+      "followUpPrompts": [
+        "When do Force Majeure exemptions activate during severe weather under EMG-2026-01?",
+        "Within how many hours must a serious field safety incident be reported under EMG-2026-02?",
+        "What is the check-in schedule for teams operating without cellular signal under EMG-2026-03?"
+      ]
+    },
+    {
+      "id": "compliance-privacy",
+      "label": "Data Privacy & Compliance",
+      "shortLabel": "Privacy & Audit",
+      "description": "Personal data protection, informed consent, breach notification, audit trails, and records retention schedules",
+      "keywords": ["privacy", "gdpr", "consent", "personal data", "pii", "breach", "retention", "audit", "archive", "records", "encryption", "compliance"],
+      "followUpPrompts": [
+        "How quickly must a suspected personal data breach be reported under CMP-2026-01?",
+        "How long must signed intake and financial records be retained under CMP-2026-02?",
+        "What informed consent rules apply when collecting sensitive personal information?"
+      ]
+    },
+    {
+      "id": "case-operations",
+      "label": "Field Case Operations",
+      "shortLabel": "Case Ops",
+      "description": "Complex case triage, specialist referrals, community outreach sessions, case closure handover, and grievance appeals",
+      "keywords": ["case", "triage", "referral", "outreach", "training", "attendance", "closure", "handover", "transition", "grievance", "appeal", "complaint"],
+      "followUpPrompts": [
+        "How are Priority 1 urgent cases triaged and referred under OPS-2026-01?",
+        "What attendance and make-up rules apply to community training sessions under OPS-2026-02?",
+        "What steps are required before closing and handing over a completed case under OPS-2026-03?"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "pol-2026-01-delegation-authority",
+      "category": "governance-core",
+      "categoryLabel": "Governance & Core Policies",
+      "documentCode": "POL-2026-01",
+      "documentTitle": "Delegation of Authority & Operational Spending Approvals (2026 Revision)",
+      "sectionCode": "Sec. 4.1–4.3",
+      "sectionTitle": "Operational Spending Limits & Approval Tiers",
+      "effectiveDate": "2026-01-15",
+      "policyStatus": "active",
+      "supersedes": ["pol-2022-04-legacy-spending"],
+      "verbatimClauses": [
+        "Field Team Leads may approve routine operational expenditures up to USD 1,500 per transaction; expenditures from USD 1,501 to USD 10,000 require Regional Manager sign-off; expenditures above USD 10,000 require Finance Director and Executive co-signature.",
+        "Splitting a single procurement into multiple smaller transactions to stay below an approval threshold is strictly prohibited and constitutes a reportable audit finding."
+      ],
+      "summary": "Supersedes POL-2022-04 and establishes updated 2026 spending authority tiers: Field Team Leads up to USD 1,500, Regional Managers USD 1,501–10,000, and Finance Director + Executive above USD 10,000, with an emergency 24-hour oral authorization rule for life-safety purchases.",
+      "keyRules": [
+        "Tier 1 (Field Team Lead): Routine operational purchases up to USD 1,500 per transaction with itemized receipt.",
+        "Tier 2 (Regional / Operations Manager): Purchases from USD 1,501 to USD 10,000 require written approval and at least two competitive quotes.",
+        "Tier 3 (Finance Director + Executive): Purchases above USD 10,000 require formal tender review and dual signature before commitment.",
+        "Emergency Life-Safety Carve-Out: Up to USD 5,000 may be authorized verbally by the Regional Manager during a declared emergency, provided written ratification is logged within 48 hours.",
+        "Split-billing or breaking up a single purchase to bypass approval thresholds is prohibited."
+      ],
+      "fieldChecklist": [
+        "Confirm the total combined purchase amount including taxes and delivery before choosing the approval tier.",
+        "Attach at least two vendor quotes for any commitment above USD 1,500.",
+        "Record the written approval reference or emergency ratification log within 48 hours."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Sole-source purchases above USD 1,500 require a brief written justification confirming no second qualified local vendor exists.",
+        "POL-2022-04 (previous USD 750 Tier 1 limit) is formally superseded and must not be cited."
+      ],
+      "searchKeywords": ["pol-2026-01", "spending", "approval", "authority", "1500", "10000", "5000", "procurement", "quotes", "split billing", "threshold", "budget", "limit"],
+      "fullMarkdown": "### POL-2026-01 — Delegation of Authority & Operational Spending Approvals\n\n**Effective Date:** 2026-01-15 *(Supersedes POL-2022-04)*\n\n#### Approval Matrix\n\n| Tier | Amount (USD or local equivalent) | Approver | Required Documentation |\n|---|---|---|---|\n| Tier 1 | Up to USD 1,500 | Field Team Lead | Itemized receipt + cost center code |\n| Tier 2 | USD 1,501 – USD 10,000 | Regional / Operations Manager | Written pre-approval + 2 vendor quotes |\n| Tier 3 | Above USD 10,000 | Finance Director + Executive | Procurement tender packet + dual sign-off |\n\n#### Emergency Life-Safety Purchases\nWhen an active emergency threatens life safety or essential service continuity, a Regional Manager may grant verbal authorization up to **USD 5,000**, subject to written ratification in the finance log within **48 hours**."
+    },
+    {
+      "id": "pol-2022-04-legacy-spending",
+      "category": "governance-core",
+      "categoryLabel": "Governance & Core Policies",
+      "documentCode": "POL-2022-04",
+      "documentTitle": "Legacy Operational Spending Thresholds (Superseded)",
+      "sectionCode": "Sec. 3",
+      "sectionTitle": "Legacy USD 750 Field Approval Threshold (Superseded)",
+      "effectiveDate": "2022-04-01",
+      "policyStatus": "superseded",
+      "supersededBy": "POL-2026-01",
+      "verbatimClauses": [
+        "Field supervisors may approve petty expenditures up to USD 750 per transaction."
+      ],
+      "summary": "Superseded by POL-2026-01 on 2026-01-15. Previously capped Tier 1 field spending at USD 750; retained in the archive strictly for historical audit reference.",
+      "keyRules": [
+        "Historical rule only: former Tier 1 cap of USD 750 was replaced by USD 1,500 under POL-2026-01."
+      ],
+      "fieldChecklist": [
+        "Do not apply this superseded policy; consult POL-2026-01 for active spending limits."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Excluded automatically from active AI retrieval."
+      ],
+      "searchKeywords": ["pol-2022-04", "legacy", "750", "superseded", "old limit"],
+      "fullMarkdown": "### POL-2022-04 — Legacy Operational Spending Thresholds *(Superseded by POL-2026-01)*\n\nThis issuance has been formally superseded by **POL-2026-01** effective 2026-01-15 and is archived for historical audit records only."
+    },
+    {
+      "id": "pol-2026-02-ethics-conflict",
+      "category": "governance-core",
+      "categoryLabel": "Governance & Core Policies",
+      "documentCode": "POL-2026-02",
+      "documentTitle": "Code of Conduct, Conflict of Interest & Anti-Fraud Policy",
+      "sectionCode": "Sec. 2.1–2.4",
+      "sectionTitle": "Gifts, Conflict Disclosure & Zero-Retaliation Reporting",
+      "effectiveDate": "2026-02-01",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Personnel shall not accept cash, gift cards, favors, or hospitality valued above USD 25 from any vendor, beneficiary, or external partner, and must disclose any familial or financial conflict prior to participating in an eligibility or procurement decision.",
+        "Good-faith whistleblowers reporting suspected fraud, bribery, or misconduct are strictly protected from retaliation."
+      ],
+      "summary": "Prohibits accepting cash or gifts above USD 25, mandates written conflict-of-interest recusal before any client or vendor decision, and guarantees confidential zero-retaliation reporting within 24 hours of discovering suspected fraud.",
+      "keyRules": [
+        "Zero cash or gift cards of any value may ever be accepted from vendors, clients, or partners.",
+        "Token non-cash hospitality (e.g., modest refreshments) must not exceed USD 25 per person; anything above must be politely declined or surrendered to Compliance.",
+        "Staff with a family, business, or personal tie to an applicant or vendor must declare the conflict in writing and recuse themselves immediately.",
+        "Suspected fraud, falsified records, or solicitation must be reported to the Ethics & Compliance Desk within 24 hours."
+      ],
+      "fieldChecklist": [
+        "Log any potential conflict of interest before reviewing an application or vendor bid.",
+        "Hand over the file to an independent colleague when recusal applies.",
+        "Preserve original documents and report suspected misconduct confidentially within 24 hours."
+      ],
+      "exceptionsAndEdgeCases": [
+        "In communities where refusing a symbolic cultural gift would cause severe offense, accept on behalf of the organization and register the item with Logistics within 5 business days."
+      ],
+      "searchKeywords": ["pol-2026-02", "ethics", "conflict of interest", "fraud", "gift", "25", "bribery", "recusal", "whistleblower", "retaliation", "conduct"],
+      "fullMarkdown": "### POL-2026-02 — Code of Conduct, Conflict of Interest & Anti-Fraud Policy\n\n#### Gift & Hospitality Rules\n- **Cash / Cash Equivalents:** Strictly zero tolerance (never accept).\n- **Modest Refreshments:** Permitted only if unsolicited and valued at **USD 25 or less**.\n\n#### Mandatory Recusal\nIf a staff member has a familial, personal, or financial relationship with a client, candidate, or vendor, they must disclose the relationship in writing and step back from all scoring, eligibility, and approval steps.\n\n#### Confidential Reporting\nReport suspected fraud or misconduct within **24 hours** via the Ethics & Compliance channel. Good-faith reporters receive full protection against retaliation."
+    },
+    {
+      "id": "pol-2025-09-travel-per-diem",
+      "category": "governance-core",
+      "categoryLabel": "Governance & Core Policies",
+      "documentCode": "POL-2025-09",
+      "documentTitle": "Field Travel, Per Diem & Expense Reimbursement Standard",
+      "sectionCode": "Sec. 5.1–5.3",
+      "sectionTitle": "Travel Claims, Receipt Thresholds & Filing Deadlines",
+      "effectiveDate": "2025-09-01",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Expense reimbursement claims must be submitted within 15 calendar days of trip completion; itemized receipts are required for all single expenses of USD 15 or more."
+      ],
+      "summary": "Sets the 15-calendar-day post-trip claim window, USD 15 itemized receipt threshold, daily meal and lodging caps, and offline receipt-photo capture guidelines for remote field trips.",
+      "keyRules": [
+        "Submit completed expense claims within 15 calendar days after returning from field travel.",
+        "Itemized receipts are mandatory for lodging, intercity transport, fuel, and any individual expense of USD 15 or higher.",
+        "Standard domestic meal per diem is USD 45/day (75% on travel departure and return days); meals provided at conferences must be deducted.",
+        "When operating in remote areas where formal printed receipts are unavailable, submit a signed local disbursement voucher countersigned by the Field Team Lead."
+      ],
+      "fieldChecklist": [
+        "Photograph receipts immediately on your device so faded thermal ink stays legible.",
+        "Deduct any organization-provided meals from daily per diem claims.",
+        "File the travel expense report within 15 calendar days of return."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Claims filed more than 30 days late require Regional Manager written waiver explaining operational delay."
+      ],
+      "searchKeywords": ["pol-2025-09", "travel", "per diem", "reimbursement", "receipt", "15", "45", "lodging", "expense", "claim", "mileage"],
+      "fullMarkdown": "### POL-2025-09 — Field Travel, Per Diem & Expense Reimbursement Standard\n\n- **Filing Deadline:** Within **15 calendar days** of trip completion.\n- **Receipt Threshold:** Itemized receipt required for any single item **≥ USD 15** (and always for lodging/transport).\n- **Meal Allowance:** Standard **USD 45/day** (75% on first and last travel days), excluding provided meals.\n- **Remote Areas Without Printed Receipts:** Complete a signed Local Disbursement Voucher with vendor name, date, amount, and Field Team Lead countersignature."
+    },
+    {
+      "id": "sop-2026-03-intake-eligibility",
+      "category": "service-delivery",
+      "categoryLabel": "Service Delivery & Eligibility",
+      "documentCode": "SOP-2026-03",
+      "documentTitle": "Client Intake, Identity Verification & Eligibility Screening SOP",
+      "sectionCode": "Sec. 3.1–3.5",
+      "sectionTitle": "Accepted Identity Documents & Alternative Verification",
+      "effectiveDate": "2026-03-01",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "No eligible applicant experiencing an acute crisis shall be turned away solely for lacking government-issued photo identification; field officers shall apply the Two-Witness Community Attestation Protocol and issue a 30-day provisional enrollment."
+      ],
+      "summary": "Defines primary government ID verification, the Two-Witness Community Attestation fallback for displaced or undocumented applicants (30-day provisional enrollment), and mandatory duplicate-check rules before approval.",
+      "keyRules": [
+        "Primary verification accepts any valid government-issued photo ID, national registry card, passport, or official municipal residency certificate.",
+        "If an applicant lost ID documents due to displacement, fire, or disaster, complete the Two-Witness Community Attestation form to grant a 30-day provisional enrollment.",
+        "Verify residency, household/account composition, and eligibility criteria against current program thresholds before marking the intake complete.",
+        "Run a duplicate-record check before issuing any assistance or voucher; offline intakes must sync for central deduplication within 72 hours of regaining connectivity."
+      ],
+      "fieldChecklist": [
+        "Verify primary photo ID or complete Two-Witness Community Attestation for displaced applicants.",
+        "Confirm applicant signed or recorded informed consent before collecting personal details.",
+        "Record intake ID and sync offline enrollments within 72 hours of returning online."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Minors applying without a legal guardian must be routed immediately to a Safeguarding / Case Officer under OPS-2026-01 before intake completion."
+      ],
+      "searchKeywords": ["sop-2026-03", "intake", "eligibility", "identity", "id", "verification", "provisional", "30 days", "two witness", "attestation", "displaced", "duplicate"],
+      "fullMarkdown": "### SOP-2026-03 — Client Intake, Identity Verification & Eligibility Screening\n\n#### 1. Standard Identity Verification\nAccept any valid government-issued photo ID, national registry card, passport, or certified municipal residency record.\n\n#### 2. Alternative Verification (Lost or Unavailable ID)\nUnder the **Two-Witness Community Attestation Protocol**, an applicant who cannot present formal ID due to disaster, displacement, or remoteness may still receive **30-day provisional enrollment** verified by two recognized community leaders or verified neighbors.\n\n#### 3. Offline Deduplication\nIntakes recorded offline must be uploaded and checked against the central registry within **72 hours** of regaining connectivity."
+    },
+    {
+      "id": "sop-2026-04-disbursement-recovery",
+      "category": "service-delivery",
+      "categoryLabel": "Service Delivery & Eligibility",
+      "documentCode": "SOP-2026-04",
+      "documentTitle": "Assistance Disbursement, Voucher Controls & Overpayment Recovery",
+      "sectionCode": "Sec. 6.1–6.4",
+      "sectionTitle": "Payout Verification, Lost Vouchers & Overpayment Offset Rules",
+      "effectiveDate": "2026-03-10",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Overpayments caused by administrative or system error shall be recovered through phased offsets not exceeding 25% of any single subsequent disbursement, unless the recipient elects faster voluntary repayment.",
+        "Verified lost or damaged vouchers may be cancelled and reissued within 5 business days after confirming zero prior redemption."
+      ],
+      "summary": "Governs dual-control payout verification, 5-business-day replacement of unredeemed lost vouchers, and fair phased overpayment recovery capped at 25% per cycle when caused by administrative error.",
+      "keyRules": [
+        "Disbursements require segregation of duties: the officer approving eligibility cannot be the sole person releasing funds or vouchers.",
+        "Unredeemed lost, stolen, or damaged vouchers are invalidated in the ledger and reissued within 5 business days after zero-redemption verification.",
+        "Administrative-error overpayments are recovered gradually at no more than 25% of any subsequent cycle disbursement, with written notice given at least 10 days before the first offset.",
+        "Confirmed fraudulent duplicate claims are escalated to Compliance for full restitution and suspension of eligibility pending formal review."
+      ],
+      "fieldChecklist": [
+        "Confirm independent second-officer verification before releasing funds or vouchers.",
+        "Verify zero redemption in the voucher register before issuing any replacement.",
+        "Issue written 10-day advance notice before initiating any 25% phased recovery offset."
+      ],
+      "exceptionsAndEdgeCases": [
+        "During a declared severe weather emergency (EMG-2026-01), active administrative overpayment offsets are paused for 60 days so emergency support is not reduced."
+      ],
+      "searchKeywords": ["sop-2026-04", "disbursement", "voucher", "payout", "overpayment", "recovery", "25%", "offset", "lost voucher", "reissue", "5 business days", "segregation"],
+      "fullMarkdown": "### SOP-2026-04 — Assistance Disbursement, Voucher Controls & Overpayment Recovery\n\n#### Segregation of Duties\nEligibility approval and fund/voucher release must be performed by two separate authorized staff members.\n\n#### Lost or Damaged Vouchers\nAfter confirming zero prior redemption, cancel the original voucher serial number and issue a replacement within **5 business days**.\n\n#### Overpayment Recovery\n- **Administrative / System Error:** Written notice **≥ 10 days** in advance; phased offset capped at **25%** per subsequent disbursement (paused for **60 days** during declared Force Majeure events).\n- **Confirmed Fraud:** Immediate referral to Ethics & Compliance for restitution review."
+    },
+    {
+      "id": "sop-2026-05-sla-escalation",
+      "category": "service-delivery",
+      "categoryLabel": "Service Delivery & Eligibility",
+      "documentCode": "SOP-2026-05",
+      "documentTitle": "Service Level Agreements (SLAs) & Operational Escalation Matrix",
+      "sectionCode": "Sec. 2.1–2.3",
+      "sectionTitle": "Response Timelines by Priority Level",
+      "effectiveDate": "2026-02-20",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Critical (P1) service disruptions or urgent protection cases require acknowledgment within 1 hour and active intervention within 4 hours; Standard (P3) requests must be resolved within 5 business days."
+      ],
+      "summary": "Defines response and resolution SLAs across Priority 1 (Critical: 1h ack / 4h action), Priority 2 (High: 4h ack / 24h action), and Priority 3 (Standard: 1 business day ack / 5 business days resolution), plus automatic escalation paths.",
+      "keyRules": [
+        "Priority 1 (Critical — life safety, urgent protection, or system-wide outage): Acknowledge within 1 hour, mobilize response within 4 hours.",
+        "Priority 2 (High — time-sensitive service interruption or vulnerable client delay): Acknowledge within 4 hours, resolve or provide interim relief within 24 hours.",
+        "Priority 3 (Standard — routine inquiries, updates, or standard requests): Acknowledge within 1 business day, complete within 5 business days.",
+        "Any ticket reaching 75% of its SLA window without a resolution owner auto-escalates to the Regional Operations Manager."
+      ],
+      "fieldChecklist": [
+        "Tag every incoming request with P1, P2, or P3 severity at initial triage.",
+        "Notify the Regional Operations Manager immediately if a P1 case cannot be mobilized within 2 hours.",
+        "Record timestamps offline if network connectivity is unavailable so SLA audits remain accurate."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Field operations in declared Force Majeure zones follow EMG-2026-01 emergency continuity SLAs."
+      ],
+      "searchKeywords": ["sop-2026-05", "sla", "escalation", "priority", "p1", "p2", "p3", "1 hour", "4 hours", "24 hours", "5 business days", "response time", "urgent"],
+      "fullMarkdown": "### SOP-2026-05 — Service Level Agreements & Escalation Matrix\n\n| Priority | Scope | Acknowledge | Target Action / Resolution |\n|---|---|---|---|\n| **P1 Critical** | Immediate safety risk or major outage | ≤ 1 hour | ≤ 4 hours |\n| **P2 High** | Urgent client delay or partial disruption | ≤ 4 hours | ≤ 24 hours |\n| **P3 Standard** | Routine requests & record updates | ≤ 1 business day | ≤ 5 business days |\n\nTickets hitting **75% of their SLA window** without an assigned owner automatically escalate to the Regional Operations Manager."
+    },
+    {
+      "id": "emg-2026-01-force-majeure",
+      "category": "safety-emergency",
+      "categoryLabel": "Safety & Emergency Response",
+      "documentCode": "EMG-2026-01",
+      "documentTitle": "Severe Weather, Force Majeure & Field Continuity Protocol",
+      "sectionCode": "Sec. 3.1–3.4",
+      "sectionTitle": "Force Majeure Activation, Penalties Suspension & Field Stand-Down",
+      "effectiveDate": "2026-01-20",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Upon official declaration of severe weather, flooding, seismic event, or civil emergency covering an operational zone, all routine attendance or reporting compliance penalties are automatically suspended with zero deductions to eligible recipients.",
+        "Field teams shall immediately stand down non-essential travel when local emergency authorities issue a Red Alert or evacuation advisory."
+      ],
+      "summary": "Automatically suspends routine attendance and reporting penalties with zero benefit deductions during declared severe weather or Force Majeure events, orders travel stand-down on Red Alerts, and grants a 14-day grace period for delayed paperwork.",
+      "keyRules": [
+        "Force Majeure activates automatically upon an official government weather/disaster alert, local evacuation order, or Regional Director continuity notice.",
+        "Zero compliance penalties or benefit deductions apply to clients or field units unable to attend sessions or submit reports during an active Force Majeure window.",
+        "All non-essential field travel halts immediately under a Red Alert, flood warning, or road-closure advisory; staff safety always supersedes schedules.",
+        "Routine administrative filing deadlines are automatically extended by 14 calendar days after the alert is lifted."
+      ],
+      "fieldChecklist": [
+        "Save a copy or screenshot of the local official weather or emergency bulletin.",
+        "Mark affected sites with the Force Majeure status code in the operations log.",
+        "Confirm all team members have reached safe shelter and completed safety check-in."
+      ],
+      "exceptionsAndEdgeCases": [
+        "If official alerts lag behind sudden localized flash floods or landslides, a Field Team Lead may issue an immediate local stand-down and notify Regional Ops within 2 hours."
+      ],
+      "searchKeywords": ["emg-2026-01", "force majeure", "severe weather", "storm", "typhoon", "flood", "earthquake", "disaster", "red alert", "penalty", "deduction", "grace period", "14 days", "continuity"],
+      "fullMarkdown": "### EMG-2026-01 — Severe Weather, Force Majeure & Field Continuity Protocol\n\n#### Automatic Compliance Protection\nWhen an official weather warning, flood/seismic emergency, or Regional Director continuity notice is active:\n- **Zero penalties or deductions** apply for missed outreach sessions, delayed check-ins, or late client verification.\n- Administrative filing deadlines extend automatically by **14 calendar days** after the emergency ends.\n\n#### Field Safety Stand-Down\nNon-essential road and boat travel must stop immediately during any **Red Alert** or evacuation advisory. Field Team Leads hold full authority to halt field movement immediately whenever local hazards emerge."
+    },
+    {
+      "id": "emg-2026-02-incident-reporting",
+      "category": "safety-emergency",
+      "categoryLabel": "Safety & Emergency Response",
+      "documentCode": "EMG-2026-02",
+      "documentTitle": "Field Safety Incident Reporting & Medical Evacuation SOP",
+      "sectionCode": "Sec. 4.1–4.3",
+      "sectionTitle": "Critical Incident Notification & Duty of Care",
+      "effectiveDate": "2026-02-10",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Any serious injury, security threat, vehicle collision, or safeguarding incident involving staff or clients must be reported verbally to the 24/7 Duty Officer within 1 hour and documented in a written Incident Report within 24 hours."
+      ],
+      "summary": "Mandates immediate medical stabilization first, verbal reporting of serious field incidents to the Duty Officer within 1 hour, written Incident Report filing within 24 hours, and pre-authorized emergency medical evacuation.",
+      "keyRules": [
+        "Stabilize injured persons and move to a safe location first; never delay emergency medical care to complete paperwork.",
+        "Serious incidents (injury requiring medical care, security threat, vehicle accident, or safeguarding concern) require verbal Duty Officer notification within 1 hour.",
+        "Submit the structured written Incident Report (who, what, where, timeline, immediate actions taken) within 24 hours.",
+        "Near-misses and minor property incidents must be logged within 72 hours for preventive safety review."
+      ],
+      "fieldChecklist": [
+        "Ensure immediate physical safety and contact local emergency medical services if needed.",
+        "Notify the 24/7 Duty Officer by phone, radio, or satellite message within 1 hour.",
+        "Submit the written Incident Report within 24 hours without speculating on legal fault."
+      ],
+      "exceptionsAndEdgeCases": [
+        "If operating completely offline during an incident, log exact timestamps on-device and transmit the verbal alert via satellite communicator or earliest available relay."
+      ],
+      "searchKeywords": ["emg-2026-02", "incident", "safety", "injury", "medical", "evacuation", "accident", "vehicle", "1 hour", "24 hours", "duty officer", "near miss", "security"],
+      "fullMarkdown": "### EMG-2026-02 — Field Safety Incident Reporting & Medical Evacuation\n\n1. **Immediate Care First:** Protect life and call local emergency responders before administrative steps.\n2. **1-Hour Verbal Alert:** Notify the 24/7 Duty Officer within **1 hour** for any serious injury, vehicle collision, security threat, or safeguarding incident.\n3. **24-Hour Written Report:** Submit factual timeline, location, affected individuals, and stabilization steps within **24 hours**.\n4. **Near-Misses:** Log within **72 hours** to prevent recurrence."
+    },
+    {
+      "id": "emg-2026-03-offline-comms",
+      "category": "safety-emergency",
+      "categoryLabel": "Safety & Emergency Response",
+      "documentCode": "EMG-2026-03",
+      "documentTitle": "Offline Field Communications & Check-In Protocol",
+      "sectionCode": "Sec. 2.1–2.3",
+      "sectionTitle": "Remote Zone Check-In Cadence & Overdue Response",
+      "effectiveDate": "2026-02-15",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Teams deploying into zero-connectivity zones must download all required offline policy packs prior to departure and complete scheduled safety check-ins every 6 hours via satellite messenger or VHF relay; a missed check-in overdue by 2 hours triggers the Overdue Team Protocol."
+      ],
+      "summary": "Establishes pre-departure offline device verification, 6-hour check-in cadence for zero-signal field deployments, and automatic escalation when a check-in is overdue by more than 2 hours.",
+      "keyRules": [
+        "Before leaving reliable connectivity, verify that the offline assistant, topic packs, and battery packs (minimum 20,000 mAh power bank) are charged and verified on device.",
+        "Remote teams in zero-signal zones must check in with Base Operations at departure, every 6 hours during field movement, and upon safe return.",
+        "If a scheduled check-in is overdue by 2 hours, Base Operations initiates secondary channel contact and prepares local verification dispatch.",
+        "Never deploy a solo officer into an unmapped or zero-signal zone without written Regional Manager approval."
+      ],
+      "fieldChecklist": [
+        "Confirm offline assistant and policy packs show 'Ready offline' before departing.",
+        "Log departure time, route, team roster, and expected return window with Base Ops.",
+        "Complete check-ins every 6 hours using satellite messenger, radio, or SMS relay."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Routine urban low-signal visits require departure and end-of-day check-ins only unless elevated risk is flagged."
+      ],
+      "searchKeywords": ["emg-2026-03", "offline", "communications", "check-in", "satellite", "vhf", "radio", "6 hours", "2 hours", "overdue", "zero signal", "remote", "buddy system"],
+      "fullMarkdown": "### EMG-2026-03 — Offline Field Communications & Check-In Protocol\n\n- **Pre-Departure:** Confirm offline guides and on-device assistant are saved, plus backup power.\n- **Buddy Rule:** Two-person minimum for remote zero-signal zones unless waived in writing by Regional Manager.\n- **Check-In Cadence:** Departure, every **6 hours** in field, and safe return.\n- **Overdue Trigger:** Any check-in missed by **> 2 hours** activates Base Operations Overdue Team Protocol."
+    },
+    {
+      "id": "cmp-2026-01-data-privacy",
+      "category": "compliance-privacy",
+      "categoryLabel": "Data Privacy & Compliance",
+      "documentCode": "CMP-2026-01",
+      "documentTitle": "Personal Data Protection, Informed Consent & Breach Notification Policy",
+      "sectionCode": "Sec. 4.1–4.5",
+      "sectionTitle": "Data Minimization, Consent & 24-Hour Breach Escalation",
+      "effectiveDate": "2026-01-10",
+      "policyStatus": "active",
+      "supersedes": ["cmp-2023-07-legacy-consent"],
+      "verbatimClauses": [
+        "Personnel must collect only the minimum personal data strictly required for service delivery, obtain clear informed consent in a language the individual understands, and report any suspected loss, theft, or unauthorized exposure of personal data to the Data Protection Officer within 24 hours."
+      ],
+      "summary": "Supersedes CMP-2023-07; enforces data minimization, informed consent (digital or signed paper, retained for 5 years), encrypted device lock requirements, and mandatory 24-hour internal breach reporting to meet 72-hour regulatory deadlines.",
+      "keyRules": [
+        "Data Minimization: Record only attributes necessary to determine eligibility or deliver support; never store unrelated personal notes.",
+        "Informed Consent: Explain clearly how data will be used, who may access it, and the right to withdraw consent in a language understood by the client.",
+        "Device Security: Never store unencrypted client spreadsheets on personal USB drives or send personal identifiers over unapproved public messaging apps.",
+        "Breach Escalation: Report lost devices, misdirected emails, or suspected unauthorized data access to the Data Protection Officer within 24 hours so statutory 72-hour notifications can be met."
+      ],
+      "fieldChecklist": [
+        "Obtain and log informed consent (digital signature or signed form) before capturing personal identifiers.",
+        "Ensure device screen auto-lock (≤ 2 minutes) and full-disk encryption are enabled.",
+        "Report any lost phone, stolen notebook, or misdirected personal record within 24 hours."
+      ],
+      "exceptionsAndEdgeCases": [
+        "In life-threatening medical emergencies where a person is unconscious or unable to consent, essential vital information may be shared with medical responders under vital-interest rules and logged afterward."
+      ],
+      "searchKeywords": ["cmp-2026-01", "privacy", "data protection", "gdpr", "pii", "consent", "breach", "24 hours", "72 hours", "dpo", "encryption", "minimization", "lost phone"],
+      "fullMarkdown": "### CMP-2026-01 — Personal Data Protection, Consent & Breach Notification\n\n**Effective Date:** 2026-01-10 *(Supersedes CMP-2023-07)*\n\n#### Core Principles\n1. **Minimization:** Collect only strictly necessary fields.\n2. **Informed Consent:** Obtain clear written or verified digital consent in the client's language.\n3. **Storage & Transfer:** Use only approved encrypted devices and institutional channels.\n4. **Breach Reporting:** Notify the Data Protection Officer within **24 hours** of any suspected exposure or device loss (enabling statutory **72-hour** regulatory reporting where applicable)."
+    },
+    {
+      "id": "cmp-2023-07-legacy-consent",
+      "category": "compliance-privacy",
+      "categoryLabel": "Data Privacy & Compliance",
+      "documentCode": "CMP-2023-07",
+      "documentTitle": "Legacy Paper-Only Consent Archiving Rule (Superseded)",
+      "sectionCode": "Sec. 2",
+      "sectionTitle": "Legacy Wet-Ink Paper Consent Rule (Superseded)",
+      "effectiveDate": "2023-07-01",
+      "policyStatus": "superseded",
+      "supersededBy": "CMP-2026-01",
+      "verbatimClauses": [
+        "All client consent records must be archived exclusively as wet-ink paper forms for 10 years."
+      ],
+      "summary": "Superseded by CMP-2026-01 and CMP-2026-02. Previously required paper-only wet-ink storage for 10 years; retained strictly for historical compliance audit reference.",
+      "keyRules": [
+        "Historical rule only: wet-ink paper-only mandate was replaced by verified digital or scanned consent under CMP-2026-01 and CMP-2026-02."
+      ],
+      "fieldChecklist": [
+        "Do not cite this superseded rule; use CMP-2026-01 and CMP-2026-02."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Excluded automatically from active AI retrieval."
+      ],
+      "searchKeywords": ["cmp-2023-07", "legacy", "wet ink", "10 years", "superseded"],
+      "fullMarkdown": "### CMP-2023-07 — Legacy Paper-Only Consent Rule *(Superseded by CMP-2026-01)*\n\nSuperseded on 2026-01-10. Verified digital and scanned consent records are now permitted under **CMP-2026-01**."
+    },
+    {
+      "id": "cmp-2026-02-records-retention",
+      "category": "compliance-privacy",
+      "categoryLabel": "Data Privacy & Compliance",
+      "documentCode": "CMP-2026-02",
+      "documentTitle": "Audit Trail, Document Retention & Secure Disposal Standard",
+      "sectionCode": "Sec. 5.1–5.3",
+      "sectionTitle": "Retention Periods by Record Category",
+      "effectiveDate": "2026-01-10",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Financial disbursement vouchers and procurement records shall be retained for 7 years; standard client case files and consent records shall be retained for 5 years after case closure; operational chat logs and routine shift sheets shall be retained for 2 years unless placed under legal hold."
+      ],
+      "summary": "Establishes mandatory retention schedules (7 years financial/procurement, 5 years client case & consent files, 2 years routine operational logs), legal-hold overrides, and certified secure disposal once retention expires.",
+      "keyRules": [
+        "Financial, voucher, and procurement records: Retain for 7 years from fiscal year-end.",
+        "Client case files, eligibility assessments, and informed consent forms: Retain for 5 years following final case closure.",
+        "Routine operational logs and shift checklists: Retain for 2 years.",
+        "Legal Hold Override: Any record linked to an open audit, grievance, or legal inquiry must be frozen from deletion until written Legal/Compliance release.",
+        "Once retention expires with no hold, destroy paper via cross-cut shredding and purge digital copies permanently."
+      ],
+      "fieldChecklist": [
+        "Tag each archived folder with its closure date and scheduled disposal year.",
+        "Verify no active audit or grievance hold exists before destroying expired records.",
+        "Log disposal batch date and authorizing supervisor."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Local statutory regulations requiring longer retention for tax or safeguarding records supersede these minimums."
+      ],
+      "searchKeywords": ["cmp-2026-02", "retention", "archive", "audit", "7 years", "5 years", "2 years", "disposal", "shredding", "legal hold", "records"],
+      "fullMarkdown": "### CMP-2026-02 — Audit Trail, Document Retention & Secure Disposal\n\n| Record Category | Minimum Retention | Disposal Method |\n|---|---|---|\n| Financial vouchers & procurement | **7 years** (from fiscal year-end) | Certified shred / secure purge |\n| Client case files & consent records | **5 years** (from case closure) | Certified shred / secure purge |\n| Routine operational & shift logs | **2 years** | Secure digital purge |\n\n**Legal Hold:** Immediately suspends all scheduled disposal until written Compliance release."
+    },
+    {
+      "id": "ops-2026-01-case-triage-referral",
+      "category": "case-operations",
+      "categoryLabel": "Field Case Operations",
+      "documentCode": "OPS-2026-01",
+      "documentTitle": "Complex Case Intake, Triage & Specialist Referral Workflow",
+      "sectionCode": "Sec. 3.1–3.4",
+      "sectionTitle": "Three-Tier Case Triage & Warm Handover Standard",
+      "effectiveDate": "2026-02-01",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "High-risk protection, safeguarding, or urgent medical cases require a warm referral with direct specialist contact and follow-up confirmation within 24 hours; cold referrals (handing out a phone number alone) are prohibited for high-risk cases."
+      ],
+      "summary": "Structures field case management into Level 1 (Standard), Level 2 (Coordinated Multi-Service), and Level 3 (High-Risk Urgent), requiring direct warm handover and 24-hour specialist confirmation for all Level 3 cases.",
+      "keyRules": [
+        "Level 1 (Standard): Single-need cases managed by the frontline officer with a 30-day check-in.",
+        "Level 2 (Coordinated): Multi-need cases requiring an individual action plan reviewed every 14 days.",
+        "Level 3 (High-Risk Urgent — safeguarding, acute trauma, or medical danger): Immediate warm referral to a specialist unit with direct confirmation within 24 hours.",
+        "Never perform a 'cold referral' (merely giving a client a phone number) for Level 3 cases."
+      ],
+      "fieldChecklist": [
+        "Complete the initial risk screening checklist to assign Level 1, 2, or 3 triage.",
+        "Obtain client consent before sharing referral details with partner agencies (except immediate life-safety emergencies).",
+        "Confirm specialist receipt in writing within 24 hours for all Level 3 referrals."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Where a child or vulnerable adult faces imminent harm, mandatory safeguarding escalation applies immediately alongside emergency services."
+      ],
+      "searchKeywords": ["ops-2026-01", "case", "triage", "referral", "warm handover", "cold referral", "safeguarding", "level 1", "level 2", "level 3", "24 hours", "action plan"],
+      "fullMarkdown": "### OPS-2026-01 — Complex Case Intake, Triage & Specialist Referral\n\n- **Level 1 (Standard):** Direct resolution + 30-day review.\n- **Level 2 (Coordinated):** Written action plan + 14-day review across services.\n- **Level 3 (High-Risk Urgent):** Mandatory **warm referral** directly to specialist/safeguarding unit with receipt confirmed within **24 hours** (no cold referrals)."
+    },
+    {
+      "id": "ops-2026-02-outreach-sessions",
+      "category": "case-operations",
+      "categoryLabel": "Field Case Operations",
+      "documentCode": "OPS-2026-02",
+      "documentTitle": "Community Outreach, Training Sessions & Attendance Guidelines",
+      "sectionCode": "Sec. 4.1–4.3",
+      "sectionTitle": "Group Sizes, Attendance Tracking & Excused Make-Up Sessions",
+      "effectiveDate": "2026-02-25",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Interactive community training groups shall not exceed 30 participants per facilitator; participants missing a scheduled session for documented medical, caregiving, employment, or severe-weather reasons shall be offered an equivalent make-up session or home module within 30 days."
+      ],
+      "summary": "Caps interactive community workshops at 30 participants per facilitator (90-minute standard duration), permits excused make-up sessions or home-visit modules within 30 days, and honors Force Majeure exemptions automatically.",
+      "keyRules": [
+        "Maximum group size is 30 participants per facilitator to ensure interactive discussion and accessibility.",
+        "Standard session length is 90 to 120 minutes, scheduled with community input to avoid peak work or caregiving conflicts.",
+        "Excused absences (illness, caregiving emergency, temporary work shift, or weather disruption) qualify for a make-up session or self-paced module within 30 calendar days.",
+        "Attendance sheets must be recorded offline if needed and synced within 5 business days."
+      ],
+      "fieldChecklist": [
+        "Verify venue accessibility, seating, and clear emergency exits before starting.",
+        "Keep participant counts at or below 30 per facilitator (split larger groups into two sessions).",
+        "Offer and log make-up options within 30 days for any excused absence."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Large public town halls (> 30 attendees) are permitted for one-way information briefings only, not interactive skills workshops."
+      ],
+      "searchKeywords": ["ops-2026-02", "outreach", "training", "workshop", "session", "30 participants", "attendance", "make-up", "excused absence", "facilitator"],
+      "fullMarkdown": "### OPS-2026-02 — Community Outreach & Training Session Guidelines\n\n- **Group Cap:** Maximum **30 participants per facilitator** for interactive workshops.\n- **Duration:** 90–120 minutes.\n- **Make-Up Sessions:** Available within **30 calendar days** for documented medical, caregiving, work, or weather absences.\n- **Severe Weather:** Automatic exemption under **EMG-2026-01**."
+    },
+    {
+      "id": "ops-2026-03-case-closure-handover",
+      "category": "case-operations",
+      "categoryLabel": "Field Case Operations",
+      "documentCode": "OPS-2026-03",
+      "documentTitle": "Case Closure, Transition & Partner Handover Protocol",
+      "sectionCode": "Sec. 6.1–6.4",
+      "sectionTitle": "Closure Criteria, Transition Conference & 90-Day Stability Check",
+      "effectiveDate": "2026-03-05",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "No active coordinated case may be closed without a documented Transition Conference with the client, supervisor sign-off, and written handover of ongoing support linkages to receiving local partners where applicable."
+      ],
+      "summary": "Requires completion of action plan milestones, a client Transition Conference, supervisor sign-off, formal partner handover packet, and an optional 90-day post-closure check-in before archiving.",
+      "keyRules": [
+        "Verify all core action plan goals are achieved (or client voluntarily withdraws in writing) before initiating closure.",
+        "Conduct a Transition Conference reviewing completed milestones, emergency contact numbers, and ongoing community resources.",
+        "When transitioning to a municipal or partner agency, deliver a signed Handover Summary (with client consent) at least 14 days prior to closure.",
+        "Supervisor reviews and signs the Closure Summary within 5 business days; schedule a brief 90-day stability check-in for high-complexity cases."
+      ],
+      "fieldChecklist": [
+        "Confirm every milestone in the action plan is documented with outcome evidence.",
+        "Complete the Transition Conference and obtain client acknowledgment.",
+        "Obtain supervisor sign-off and archive the closed folder under CMP-2026-02 (5-year retention)."
+      ],
+      "exceptionsAndEdgeCases": [
+        "If a client cannot be located after 3 documented outreach attempts across 30 days, close as 'Unable to Locate' with supervisor approval; the case may be reopened immediately if the client returns."
+      ],
+      "searchKeywords": ["ops-2026-03", "closure", "graduation", "transition", "handover", "partner", "90 days", "conference", "unable to locate", "sign-off"],
+      "fullMarkdown": "### OPS-2026-03 — Case Closure, Transition & Partner Handover\n\n1. **Milestone Verification:** Confirm goals are met or voluntary withdrawal is signed.\n2. **Transition Conference:** Meet with client to review achievements and local support contacts.\n3. **Partner Handover:** Deliver consented Handover Summary **≥ 14 days** before closure.\n4. **Supervisor Sign-Off & Follow-Up:** Supervisor approves within **5 business days**; conduct a **90-day** check-in for complex cases."
+    },
+    {
+      "id": "ops-2026-04-grievance-appeals",
+      "category": "case-operations",
+      "categoryLabel": "Field Case Operations",
+      "documentCode": "OPS-2026-04",
+      "documentTitle": "Grievance Redress, Complaints & Appeals Handling SOP",
+      "sectionCode": "Sec. 3.1–3.4",
+      "sectionTitle": "Intake Channels, Resolution Deadlines & Independent Appeals",
+      "effectiveDate": "2026-03-15",
+      "policyStatus": "active",
+      "verbatimClauses": [
+        "Every grievance or eligibility appeal shall be logged with a tracking ticket within 2 business days and receive a written determination within 15 business days; appeals must be reviewed by an officer who was not involved in the original decision."
+      ],
+      "summary": "Guarantees accessible multi-channel grievance intake (in-person, phone, drop-box, or digital), 2-business-day ticket acknowledgment, 15-business-day written determination, and independent appeal review.",
+      "keyRules": [
+        "Accept grievances through any accessible channel: field desk, hotline, community drop-box, email, or anonymous submission.",
+        "Issue a Grievance Tracking Number and acknowledge receipt within 2 business days.",
+        "Resolve standard service complaints and eligibility appeals in writing within 15 business days (urgent protection/misconduct grievances route immediately under POL-2026-02 / EMG-2026-02).",
+        "Independent Review Rule: An eligibility appeal must never be decided solely by the staff member who issued the contested ruling."
+      ],
+      "fieldChecklist": [
+        "Log the complaint verbatim without filtering or discouraging the complainant.",
+        "Provide the Grievance Tracking Number within 2 business days.",
+        "Assign an independent reviewer and deliver written determination within 15 business days."
+      ],
+      "exceptionsAndEdgeCases": [
+        "Anonymous complaints that contain specific, verifiable facts must still be investigated even when direct feedback to the reporter is not possible."
+      ],
+      "searchKeywords": ["ops-2026-04", "grievance", "complaint", "appeal", "redress", "tracking", "2 business days", "15 business days", "independent review", "anonymous"],
+      "fullMarkdown": "### OPS-2026-04 — Grievance Redress, Complaints & Appeals Handling\n\n- **Channels:** Field desk, hotline, drop-box, digital form, or anonymous report.\n- **Acknowledgment:** Issue Tracking Number within **2 business days**.\n- **Determination:** Written response within **15 business days**.\n- **Independence:** Appeals must be adjudicated by a reviewer independent of the original decision."
+    }
+  ]
+}

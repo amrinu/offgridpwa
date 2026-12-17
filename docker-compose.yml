@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-offgridpwa}
+      POSTGRES_USER: ${POSTGRES_USER:-offgridpwa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me-in-production}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-offgridpwa} -d ${POSTGRES_DB:-offgridpwa}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  offgridpwa:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        FETCH_LOCAL_MODEL: ${FETCH_LOCAL_MODEL:-false}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      # Database (PostgreSQL 16 service above)
+      DATABASE_URL: postgresql://${POSTGRES_USER:-offgridpwa}:${POSTGRES_PASSWORD:-change-me-in-production}@db:5432/${POSTGRES_DB:-offgridpwa}
+      DB_REQUIRED: "true"
+      # Authentication (change AUTH_MODE to 'oauth' or 'iap' for production deployments)
+      AUTH_MODE: ${AUTH_MODE:-local}
+      LOCAL_DEV_EMAIL: ${LOCAL_DEV_EMAIL:-admin@example.local}
+      ADMIN_AUTH_MODE: ${ADMIN_AUTH_MODE:-db-rbac}
+      ADMIN_SEED_EMAILS: ${ADMIN_SEED_EMAILS:-admin@example.local}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:8080}
+      # Optional OIDC / Google OAuth 2.0
+      OIDC_ISSUER: ${OIDC_ISSUER:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
+      OIDC_PROVIDER_NAME: ${OIDC_PROVIDER_NAME:-}
+      GOOGLE_OAUTH_CLIENT_ID: ${GOOGLE_OAUTH_CLIENT_ID:-}
+      GOOGLE_OAUTH_CLIENT_SECRET: ${GOOGLE_OAUTH_CLIENT_SECRET:-}
+      OAUTH_ALLOWED_DOMAINS: ${OAUTH_ALLOWED_DOMAINS:-}
+      OAUTH_ALLOWED_EMAILS: ${OAUTH_ALLOWED_EMAILS:-}
+      # Optional Pluggable Cloud AI Provider (auto | offline-only | gemini | vertex | openai-compatible)
+      AI_PROVIDER: ${AI_PROVIDER:-auto}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash-lite}
+      OPENAI_COMPAT_BASE_URL: ${OPENAI_COMPAT_BASE_URL:-}
+      OPENAI_COMPAT_API_KEY: ${OPENAI_COMPAT_API_KEY:-}
+      OPENAI_COMPAT_MODEL: ${OPENAI_COMPAT_MODEL:-}
+      GCP_PROJECT_ID: ${GCP_PROJECT_ID:-}
+      VERTEX_LOCATION: ${VERTEX_LOCATION:-global}
+      VERTEX_MODEL: ${VERTEX_MODEL:-gemini-2.5-flash-lite}
+      # Optional External Knowledge Pack directory (built via `npm run pack:build`)
+      KNOWLEDGE_PACK_DIR: ${KNOWLEDGE_PACK_DIR:-}
+    volumes:
+      - app_data:/app/data
+      # Uncomment to mount pre-downloaded local Gemma 3 shards without baking into the Docker image:
+      # - ./public/models:/app/public/models:ro
+      # Uncomment to mount your organization's custom Knowledge Pack:
+      # - ./my-pack:/app/knowledge-pack:ro
+
+volumes:
+  pgdata:
+  app_data:

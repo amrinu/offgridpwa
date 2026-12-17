@@ -1,0 +1,47 @@
+{
+  "name": "offgridpwa",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Offline-first policy and field operations assistant PWA with pluggable knowledge packs, on-device Gemma 3, multi-provider AI, OIDC/OAuth/IAP auth, and PostgreSQL persistence.",
+  "keywords": [
+    "pwa",
+    "offline-first",
+    "rag",
+    "gemma",
+    "webgpu",
+    "wasm",
+    "opfs",
+    "oidc",
+    "policy-assistant",
+    "open-source"
+  ],
+  "scripts": {
+    "stage:assets": "node scripts/stage-assets.mjs",
+    "fetch:model": "node scripts/fetch-local-model.mjs",
+    "pack:build": "node scripts/build-knowledge-pack.mjs",
+    "build:client": "vite build && node scripts/inject-sw-manifest.mjs",
+    "build:server": "esbuild server/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=dist/server/index.mjs",
+    "build": "npm run build:client && npm run build:server",
+    "start": "NODE_ENV=production node dist/server/index.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.1.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.1.1",
+    "@huggingface/transformers": "^4.3.2",
+    "jose": "^5.9.6",
+    "postgres": "^4.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.19",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

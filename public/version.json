@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "buildId": "v1-1.0.0",
+  "releaseType": "initial",
+  "releasedAt": "2026-12-17T00:00:00.000Z",
+  "title": "v1.0.0 — OffgridPWA Initial Release",
+  "summary": "Offline-first policy and field operations assistant PWA with pluggable Knowledge Packs, on-device Gemma 3, multi-provider AI, OIDC/OAuth/IAP authentication, and PostgreSQL persistence.",
+  "highlights": [
+    "Pluggable Knowledge Packs and dynamic topic categories managed in the Admin Console or compiled via CLI",
+    "Hybrid execution supporting offline-only on-device Gemma 3 1B-IT (WebGPU/WASM), Gemini API, Vertex AI, and OpenAI-compatible endpoints",
+    "Pluggable OIDC/OAuth/IAP authentication, role-based Admin Console, live usage and feedback inspection, and PostgreSQL persistence",
+    "Hardened Node.js 20 server with /healthz, /readyz, graceful SIGTERM shutdown, bounded rate limits, and Docker Compose self-hosting"
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "releaseType": "initial",
+      "plane": "system",
+      "releasedAt": "2026-12-17T00:00:00.000Z",
+      "title": "v1.0.0 — OffgridPWA Initial Release",
+      "summary": "Offline-first policy and field operations assistant PWA with pluggable Knowledge Packs, on-device Gemma 3, multi-provider AI, OIDC/OAuth/IAP authentication, and PostgreSQL persistence.",
+      "highlights": [
+        "Pluggable Knowledge Packs and dynamic topic categories managed in the Admin Console or compiled via CLI",
+        "Hybrid execution supporting offline-only on-device Gemma 3 1B-IT (WebGPU/WASM), Gemini API, Vertex AI, and OpenAI-compatible endpoints",
+        "Pluggable OIDC/OAuth/IAP authentication, role-based Admin Console, live usage and feedback inspection, and PostgreSQL persistence",
+        "Hardened Node.js 20 server with /healthz, /readyz, graceful SIGTERM shutdown, bounded rate limits, and Docker Compose self-hosting"
+      ]
+    }
+  ]
+}

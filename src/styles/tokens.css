@@ -1,0 +1,341 @@
+/* ==========================================================================
+   OffgridPWA — Semantic MD3 Outer Shell + Rounded Inset Stage Tokens
+   Full Light & Dark Theme System + Dynamic WCAG AA Brand Accent + WCO Titlebar
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+
+  /* Layer 0 Outer Continuous Shell & Layer 1 Rounded Inset Stage */
+  --surface-shell: #eff2f6;
+  --surface-shell-hover: #e5eaf1;
+  --surface-shell-active: #ffffff;
+  --surface-stage: #ffffff;
+  --surface-elevated: #f6f8fb;
+  --surface-subtle: #edf1f7;
+  --surface-card: #ffffff;
+  --surface-canvas: #eff2f6;
+  --surface-inset: #edf1f7;
+
+  /* Typography Ink Hierarchy (Civic Navy neutral tint, >= 4.7:1 AA across all roles) */
+  --ink-primary: #0d1829;
+  --ink-secondary: #2e3d54;
+  --ink-muted: #4c5d75;
+  --ink-subtle: #5b6b82;
+  --ink-900: #0d1829;
+  --ink-700: #2e3d54;
+  --ink-500: #4c5d75;
+  --ink-400: #5b6b82;
+  --ink-on-warn-dot: #141c2b;
+
+  /* Structural Borders & Dividers */
+  --stage-border: #dbe3ee;
+  --hairline: #e1e8f1;
+  --hairline-strong: #c8d3e3;
+  --swatch-ring: rgba(13, 24, 41, 0.16);
+  --preview-divider: rgba(136, 151, 174, 0.22);
+
+  /* Overlays, Scrims & Control Surfaces */
+  --scrim-modal: rgba(13, 24, 41, 0.52);
+  --scrim-drawer: rgba(13, 24, 41, 0.48);
+  --scrim-strong: rgba(13, 24, 41, 0.56);
+  --google-mark-bg: #ffffff;
+  --shadow-google-mark: 0 1px 2px rgba(13, 24, 41, 0.14);
+  --spinner-track-on-primary: rgba(255, 255, 255, 0.35);
+
+  /* Dynamic Brand Tokens (overridden live by brandTheme.ts from /admin Branding Studio) */
+  --brand-primary: #173b75;
+  --brand-on-primary: #ffffff;
+  --brand-hover: #102c5a;
+  --brand-soft: #e8effa;
+  --brand-soft-ink: #173b75;
+  --brand-border: #bfd2f2;
+  --brand-ring: rgba(23, 59, 117, 0.24);
+
+  /* Semantic Status Colors (WCAG AA Checked) */
+  --status-ready-bg: #e7f6ef;
+  --status-ready-ink: #0f6246;
+  --status-ready-border: #b6e3ce;
+  --status-ready-dot: #10b981;
+
+  --status-warn-bg: #fef3e2;
+  --status-warn-ink: #8f4706;
+  --status-warn-border: #f5d09b;
+  --status-warn-dot: #f59e0b;
+
+  --status-danger-bg: #fdecec;
+  --status-danger-ink: #a61d24;
+  --status-danger-border: #f5bcbc;
+
+  /* Backwards-compatible aliases used in shared widgets */
+  --cobalt-700: var(--brand-soft-ink);
+  --cobalt-600: var(--brand-primary);
+  --cobalt-100: var(--brand-soft);
+  --cobalt-50: var(--surface-elevated);
+  --navy-950: var(--brand-primary);
+  --navy-900: var(--brand-hover);
+  --emerald-700: var(--status-ready-ink);
+  --emerald-600: var(--status-ready-ink);
+  --emerald-100: var(--status-ready-bg);
+  --amber-800: var(--status-warn-ink);
+  --amber-600: var(--status-warn-dot);
+  --amber-100: var(--status-warn-bg);
+  --crimson-700: var(--status-danger-ink);
+  --crimson-100: var(--status-danger-bg);
+
+  /* Elevation & Depth */
+  --shadow-stage: 0 1px 2px rgba(13, 24, 41, 0.04), 0 6px 20px -8px rgba(13, 24, 41, 0.06);
+  --shadow-xs: 0 1px 2px rgba(13, 24, 41, 0.05);
+  --shadow-card: 0 1px 3px rgba(13, 24, 41, 0.05), 0 8px 22px -10px rgba(13, 24, 41, 0.08);
+  --shadow-composer: 0 1px 3px rgba(13, 24, 41, 0.06), 0 6px 14px -6px rgba(13, 24, 41, 0.09);
+  --shadow-float: 0 10px 28px rgba(13, 24, 41, 0.14), 0 24px 54px -12px rgba(13, 24, 41, 0.22);
+
+  /* Typography */
+  --font-sans:
+    'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Concentric Radii & Motion */
+  --radius-stage: 18px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --radius-pill: 999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Viewport & WCO Geometry Defaults */
+  --app-viewport-h: 100vh;
+  --wco-x: env(titlebar-area-x, 0px);
+  --wco-h: env(titlebar-area-height, 0px);
+  --wco-env-right: max(
+    0px,
+    calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw))
+  );
+  --wco-right: var(--wco-env-right);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-viewport-h: 100dvh;
+  }
+}
+
+.dark,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-shell: #13161e;
+  --surface-shell-hover: #1d222e;
+  --surface-shell-active: #252b3b;
+  --surface-stage: #1a1e28;
+  --surface-elevated: #212634;
+  --surface-subtle: #252b3a;
+  --surface-card: #212634;
+  --surface-canvas: #13161e;
+  --surface-inset: #252b3a;
+
+  --ink-primary: #f3f6fb;
+  --ink-secondary: #c7d2e2;
+  --ink-muted: #95a3b8;
+  --ink-subtle: #8897ae;
+  --ink-900: #f3f6fb;
+  --ink-700: #c7d2e2;
+  --ink-500: #95a3b8;
+  --ink-400: #8897ae;
+  --ink-on-warn-dot: #141c2b;
+
+  --stage-border: #2c3345;
+  --hairline: #2a3142;
+  --hairline-strong: #3c465e;
+  --swatch-ring: rgba(243, 246, 251, 0.2);
+  --preview-divider: rgba(136, 151, 174, 0.2);
+
+  --scrim-modal: rgba(7, 11, 20, 0.64);
+  --scrim-drawer: rgba(7, 11, 20, 0.58);
+  --scrim-strong: rgba(7, 11, 20, 0.68);
+  --google-mark-bg: #ffffff;
+  --shadow-google-mark: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --spinner-track-on-primary: rgba(13, 24, 41, 0.32);
+
+  --brand-primary: #6ca0f6;
+  --brand-on-primary: #0d1829;
+  --brand-hover: #8bb5f8;
+  --brand-soft: #1f2d47;
+  --brand-soft-ink: #b8d3ff;
+  --brand-border: #324a74;
+  --brand-ring: rgba(108, 160, 246, 0.34);
+
+  --status-ready-bg: #132e26;
+  --status-ready-ink: #6ee7b7;
+  --status-ready-border: #1e4b3d;
+  --status-ready-dot: #34d399;
+
+  --status-warn-bg: #352512;
+  --status-warn-ink: #fcd34d;
+  --status-warn-border: #5a3c19;
+  --status-warn-dot: #fbbf24;
+
+  --status-danger-bg: #3b181d;
+  --status-danger-ink: #fda4af;
+  --status-danger-border: #632830;
+
+  --shadow-stage: 0 1px 3px rgba(0, 0, 0, 0.25), 0 12px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 26px -10px rgba(0, 0, 0, 0.48);
+  --shadow-composer: 0 2px 6px rgba(0, 0, 0, 0.28), 0 8px 16px -6px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.52), 0 28px 64px -14px rgba(0, 0, 0, 0.68);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: var(--app-viewport-h);
+  max-height: var(--app-viewport-h);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-x: clip;
+  overflow-y: hidden;
+  background-color: var(--surface-shell);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--hairline-strong) transparent;
+  scrollbar-width: thin;
+}
+
+::selection {
+  background: var(--brand-soft);
+  color: var(--brand-soft-ink);
+}
+
+/* Synchronized 320ms Light <-> Dark Theme Transition */
+html[data-theme-transitioning='true'] :is(
+    body,
+    .app-outer-shell,
+    .sidebar-rail,
+    .inset-stage,
+    .stage-topbar,
+    .composer-card,
+    .starter-card,
+    .admin-outer-shell,
+    .admin-sidebar,
+    .admin-stage,
+    .admin-panel-card,
+    .modal-sheet,
+    .auth-shell,
+    .auth-card
+  ) {
+  transition:
+    background-color 320ms var(--ease-out),
+    border-color 320ms var(--ease-out),
+    color 320ms var(--ease-out),
+    box-shadow 320ms var(--ease-out) !important;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+input,
+textarea {
+  caret-color: var(--brand-primary);
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Custom Slim Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--hairline-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-subtle);
+}
+
+/* Window Controls Overlay (Installed Desktop PWA Titlebar Support — Flush Seamless Mode) */
+:root[data-wco='on'] {
+  --wco-h: env(titlebar-area-height, 38px);
+  --app-titlebar-h: var(--wco-h);
+  --wco-ctl-h: min(28px, calc(var(--wco-h) - 6px));
+}
+
+[data-wco='on'] .wco-drag-bar {
+  -webkit-app-region: drag;
+  app-region: drag;
+  height: var(--wco-h);
+  min-height: var(--wco-h);
+  max-height: var(--wco-h);
+  padding-right: calc(max(var(--wco-right, 0px), var(--wco-env-right, 0px)) + 12px);
+  background: var(--surface-shell) !important;
+  border-bottom: 0 !important;
+  transition: none !important;
+}
+
+[data-wco='on'] .wco-drag-bar :is(button, a, select, input, [role='button'], .status-chip) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+[data-wco='on'] .sidebar-brand-row,
+[data-wco='on'] .admin-sidebar-brand {
+  height: var(--wco-h);
+  min-height: var(--wco-h);
+  max-height: var(--wco-h);
+  padding-top: 0;
+  padding-bottom: 0;
+  background: var(--surface-shell);
+  transition: none !important;
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+[data-wco='on'] .sidebar-brand-row :is(button, a, input, select, [role='button']),
+[data-wco='on'] .admin-sidebar-brand :is(button, a, input, select, [role='button']) {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
